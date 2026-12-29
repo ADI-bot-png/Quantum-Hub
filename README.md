@@ -76,6 +76,28 @@ To evaluate how classical and quantum models behave across different data regime
 * **Wisconsin Breast Cancer (`569 × 30`):** Distinguishes malignant vs. benign tumors using 30 cell-nucleus geometric features. Clean, continuous, and highly separable clusters allow well-regularized classical and quantum models to exceed **96% accuracy** and **0.99 ROC-AUC**.
 
 
+### The Models
+
+Rather than testing a single algorithm in isolation, this benchmark pits **classical industry baselines** against **four evolutionary tiers of Quantum Machine Learning (QML)**—tracing how quantum architectures evolve from early proof-of-concept circuits to modern hybrid and kernel-aligned models.
+
+#### 🧠 Model Architectures & Progression
+
+| Paradigm | Model | Core Mechanism | Role in Benchmark |
+| :--- | :--- | :--- | :--- |
+| **Classical** | **RBF SVM** | Radial Basis Function kernel with max-margin optimization | Smooth tabular titleholder |
+| **Classical** | **XGBoost** | Regularized gradient-boosted decision trees | Axis-aligned tree titleholder |
+| **Classical** | **MLP (`Shallow` & `Deep`)** | Dense neural networks with ReLU, Dropout & L2 weight decay | Parameter-matched neural baseline |
+| **Quantum (Tier 1)** | **Single-Shot CCQC** | Amplitude/Angle encoding loaded once + `StronglyEntanglingLayers` | Early NISQ baseline; tests quadratic limits |
+| **Quantum (Tier 2)** | **Re-Uploading CCQC** | Multi-layer affine rotations $\text{Rot}(w \cdot x + b)$ with superdense encoding | Breaks single-shot ceiling via Fourier expressivity |
+| **Quantum (Tier 3)** | **Adaptive QSVM + Centroid** | Stratified Kernel-Target Alignment (KTA) + `SVC` & Prototype blend | Learns optimal Hilbert-space geometry |
+| **Hybrid (Tier 4)** | **Hybrid QNN (`HQNN`)** | Classical compression (`Linear` + `Dropout` + `LayerNorm`) $\rightarrow$ Quantum core | Combines classical feature extraction with quantum entanglement |
+
+##### Architectural Notes
+* **Classical Baselines (`RBF SVM`, `XGBoost`, `MLPsha`, `MLPdeep`):** Establish the empirical performance ceiling on each dataset while exposing how parameter bloat (`MLPdeep`) fails on low-$N/d$ datasets like Sonar.
+* **Single-Shot Pure CCQC (Tier 1):** Loads normalized features once into $n$ qubits ($2^n$ amplitudes) and measures $\langle Z_0 \rangle$. Serves as a historical baseline demonstrating how unit-sphere normalization and single-shot encoding underfit complex clinical boundaries.
+* **Direct & Superdense Data Re-Uploading CCQC (Tier 2):** Eliminates the single-shot bottleneck by packing two features per qubit (`RY` + `RZ`) and repeating bounded affine rotations across multiple layers—unlocking universal function approximation without classical hidden layers.
+* **Adaptive QSVM with Priority Centroid Blend (Tier 3):** Trains quantum feature scales via **50/50 stratified mini-batch Kernel-Target Alignment (KTA)** with full-dataset polish epochs, then combines an analytical `SVC` margin with a 2-state **Quantum Centroid** fidelity tie-breaker.
+* **Hybrid Quantum-Classical Neural Network (Tier 4):** Uses regularized classical layers (`GELU`, `Dropout`, `LayerNorm`, residual skip-connections) to compress raw features into bounded rotation angles ($\le 0.70\text{ rad}$ to prevent $2\pi$ wrapping) before passing them into a multi-layer re-uploading quantum core.
 
 
 
