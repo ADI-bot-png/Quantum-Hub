@@ -1,4 +1,4 @@
-# Quantum-Hubb
+# Quantum-Hub
 This is my total study under the Quantum field 
 
 All the topics handled are in time-sequence manner as its a proof of what i have worked on:--
@@ -48,4 +48,35 @@ And hence we have covered the Introduction to this field about how circuits are 
 
 
 ## Travelling the Hilbert Space
+
+
+Travelling the Hilbert space is the section where we take the things we know and try to explore the terrain of our point-of-interest as far and as recommended as possible. The topic of interest i have is in QML (Quantum Machine learning) and hence it leads to reading Research papers on this field , One of the foundational research papers on this field has been Circuit Centric Quantum Classifiers(arXiv:1804.00633 [quant-ph])  this paper talks about how Quantum models are actually possible and how Quantum machine learning can actually perform .
+
+This paper , brought up a way , that showed the way to advances in QML and sowed the seed into the best of Quantum principles and Qubit representation. The paper discussed about Single-shot Qubit-Circuit Centric Quantum Classifiers and during its advent it was solely in purpose to run it on the , then-frinedly and available quantum technology .The paper itself is a Benchmark of CCQC against different models in Classical Ml and DL as well , Inspired by the idea , this is an attempt to strength-testing Quantum and Classical Machine learning Models on noisy datasets. This give us a overall view about how well each model is tuned to actually function and how these actually handle stress and at the same time , is quantum machine learning really reliable?
+
+### The Datasets 
+
+Our benchmark comprises of 4 working datasets , these datasets each are special in there own way and will be addressed shortly , the best part about it is every dataset is hard-wired for the model to limit at certain point , and even in complete feature engineering and pre-processing , the dataset has its own limit and this benchmark , rather than being an apple-to-apple fairness , is a all-u-can-run strength-tester. Addressing the datasets:- 
+
+#### 📊 Benchmark Datasets & Structural Profiles
+
+To evaluate how classical and quantum models behave across different data regimes, this benchmark spans four binary classification datasets ranging from high-dimensional acoustic spectra to noisy clinical records:
+
+| Dataset | Shape ($N \times d$) | $N/d$ Ratio | Class Split | Primary Challenge |
+| :--- | :---: | :---: | :---: | :--- |
+| **Connectionist Bench (Sonar)** | $208 \times 60$ | **3.5** | 53% / 47% | Severe small-sample overfitting risk |
+| **Pima Indians Diabetes** | $768 \times 8$ | **96.0** | 65% / 35% | High class overlap & missing clinical zeros |
+| **UCI Heart Disease (Combined)** | $920 \times 13$ | **70.8** | 55% / 45% | Mixed categorical/numeric data & heavy `NaN`s |
+| **Wisconsin Breast Cancer** | $569 \times 30$ | **19.0** | 63% / 37% | Multicollinearity across geometric features |
+
+##### Dataset Notes
+* **Sonar (`208 × 60`):** Classifies metal cylinders vs. rocks from 60 sequential sonar frequency bands. With an $N/d$ ratio of just **3.5**, unregularized networks memorize noise immediately—making it a strict stress test for parameter efficiency and L2/dropout regularization.
+* **Pima Indians Diabetes (`768 × 8`):** Predicts diabetes onset from 8 diagnostic measurements. Biologically impossible `0` entries (e.g., `Glucose`, `Insulin`, `BMI`) require median imputation, while strong clinical overlap between positive and negative patients creates a natural accuracy ceiling around **~77%–78%**, making **ROC-AUC** essential.
+* **UCI Heart Disease (`920 × 13`):** Combines four hospital cohorts with mixed numeric/categorical attributes and substantial missingness. Generic mean/mode imputation weakens physiological correlations, whereas multivariate imputation (`KNN` + regression) preserves the clinical signal needed for >81% accuracy.
+* **Wisconsin Breast Cancer (`569 × 30`):** Distinguishes malignant vs. benign tumors using 30 cell-nucleus geometric features. Clean, continuous, and highly separable clusters allow well-regularized classical and quantum models to exceed **96% accuracy** and **0.99 ROC-AUC**.
+
+
+
+
+
 
