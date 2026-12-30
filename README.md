@@ -94,11 +94,22 @@ Rather than testing a single algorithm in isolation, this benchmark pits **class
 
 ##### Architectural Notes
 * **Classical Baselines (`RBF SVM`, `XGBoost`, `MLPsha`, `MLPdeep`):** Establish the empirical performance ceiling on each dataset while exposing how parameter bloat (`MLPdeep`) fails on low-$N/d$ datasets like Sonar.
+  
 * **Single-Shot Pure CCQC (Tier 1):** Loads normalized features once into $n$ qubits ($2^n$ amplitudes) and measures $\langle Z_0 \rangle$. Serves as a historical baseline demonstrating how unit-sphere normalization and single-shot encoding underfit complex clinical boundaries.
-* **Direct & Superdense Data Re-Uploading CCQC (Tier 2):** Eliminates the single-shot bottleneck by packing two features per qubit (`RY` + `RZ`) and repeating bounded affine rotations across multiple layers—unlocking universal function approximation without classical hidden layers.
-* **Adaptive QSVM with Priority Centroid Blend (Tier 3):** Trains quantum feature scales via **50/50 stratified mini-batch Kernel-Target Alignment (KTA)** with full-dataset polish epochs, then combines an analytical `SVC` margin with a 2-state **Quantum Centroid** fidelity tie-breaker.
-* **Hybrid Quantum-Classical Neural Network (Tier 4):** Uses regularized classical layers (`GELU`, `Dropout`, `LayerNorm`, residual skip-connections) to compress raw features into bounded rotation angles ($\le 0.70\text{ rad}$ to prevent $2\pi$ wrapping) before passing them into a multi-layer re-uploading quantum core.
 
+* **Direct & Superdense Data Re-Uploading CCQC (Tier 2):** Eliminates the single-shot bottleneck by packing two features per qubit (`RY` + `RZ`) and repeating bounded affine rotations across multiple layers—unlocking universal function approximation without classical hidden layers.
+
+* **Adaptive QSVM with Priority Centroid Blend (Tier 3):** Trains quantum feature scales via **50/50 stratified mini-batch Kernel-Target Alignment (KTA)** with full-dataset polish epochs, then combines an analytical `SVC` margin with a 2-state **Quantum Centroid** fidelity tie-breaker.
+
+* **Hybrid Quantum-Classical Neural Network (Tier 4):** Uses regularized classical layers (`GELU`, `Dropout`, `LayerNorm`, residual skip-connections) to compress raw features into bounded rotation angles ($\le 0.70\text{ rad}$ to prevent $2\pi$ wrapping) before passing them into a multi-layer re-uploading quantum core. These vary in there core makeup so as to be hybrid in nature , not necessarily more or most efficient in nature
+
+
+----
+
+
+After getting the whole setup well ready , the test is run , and as discussed earlier , the unbalanced datasets need ROC-AUC score to judge the usability of model along with the very obvious train error / val error , where the validation scores are from the 5-fold Cross validation scores , the comparison is between 8 models across 4 datasets. These models are run across the datasets and the metrics are noted and produced as tables and as result as given below
+
+### The Results: 
 
 
 
