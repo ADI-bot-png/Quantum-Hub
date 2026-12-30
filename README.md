@@ -109,7 +109,44 @@ Rather than testing a single algorithm in isolation, this benchmark pits **class
 
 After getting the whole setup well ready , the test is run , and as discussed earlier , the unbalanced datasets need ROC-AUC score to judge the usability of model along with the very obvious train error / val error , where the validation scores are from the 5-fold Cross validation scores , the comparison is between 8 models across 4 datasets. These models are run across the datasets and the metrics are noted and produced as tables and as result as given below
 
-### The Results: 
+### 📊 Master Benchmark Results
+
+All results below reflect leakage-free **5-Fold Stratified Cross-Validation** across identical feature-engineering and preprocessing pipelines.
+
+#### 1. Trainable Parameter Count
+
+| Dataset | SVM-RBF | XGBoost | MLPsha | MLPdeep | CCQC | CCQCmod | Adaptive QSVM | Hybrid QNN |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Sonar** | 115 | 836 | 125 | ---- | 91 | 97 | 238 | ---- |
+| **Pima Indians Diabetes** | 294 | 462 | 201 | 225 | 73 | 145 | 331 | 295 |
+| **UCI Heart Disease** | 403 | 484 | 460 | 361 | 61 | 76 | 466 | 793 |
+| **Wisconsin Breast Cancer** | 96 | 406 | 417 | 401 | 61 | 121 | 196 | 603 |
+
+#### 2. Validation ROC-AUC Scores
+
+| Dataset | SVM-RBF | XGBoost | MLPsha | MLPdeep | CCQC | CCQCmod | Adaptive QSVM | Hybrid QNN |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Sonar** | 0.9037 | **0.9317** | 0.9091 | ---- | 0.7110 | 0.8619 | 0.9146 | ---- |
+| **Pima Indians Diabetes** | 0.8440 | 0.8181 | 0.8067 | 0.8101 | 0.7430 | 0.8078 | 0.8302 | **0.8471** |
+| **UCI Heart Disease** | **0.8975** | 0.8638 | 0.8890 | 0.8950 | 0.8497 | 0.8790 | 0.8709 | 0.8840 |
+| **Wisconsin Breast Cancer** | 0.9938 | 0.9930 | **0.9957** | **0.9957** | 0.7924 | 0.9920 | 0.9910 | 0.9937 |
+
+#### 3. Train / Validation Error (`1 - Accuracy`)
+
+| Dataset | SVM-RBF | XGBoost | MLPsha | MLPdeep | CCQC | CCQCmod | Adaptive QSVM | Hybrid QNN |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Sonar** | **0.0302 / 0.1212** | 0.0097 / 0.1821 | 0.1265 / 0.1429 | ---- | 0.2019 / 0.2890 | 0.1599 / 0.2115 | 0.0048 / 0.1777 | ---- |
+| **Pima Indians Diabetes** | **0.1971 / 0.2013** | 0.2020 / 0.2345 | 0.2215 / 0.2208 | 0.2101 / 0.2338 | 0.2773 / 0.3022 | 0.2415 / 0.2539 | 0.2194 / 0.2292 | 0.2158 / 0.2344 |
+| **UCI Heart Disease** | **0.1299 / 0.1696** | 0.1817 / 0.2093 | 0.1870 / 0.2000 | 0.1435 / 0.1783 | 0.2038 / 0.2174 | 0.1943 / 0.1989 | 0.1476 / 0.1946 | 0.1606 / 0.1837 |
+| **Wisconsin Breast Cancer** | 0.0165 / 0.0550 | 0.0132 / 0.0965 | 0.0198 / 0.0263 | **0.0154 / 0.0175** | 0.2148 / 0.2284 | 0.0373 / 0.0422 | 0.0185 / 0.0422 | 0.0088 / 0.0228 |
+
+> *Note: `MLPdeep` and `Hybrid QNN` are omitted (`----`) on Sonar ($208 \times 60$, $N/d = 3.5$) due to severe small-sample overparameterization.*
+
+### 🔑 Key Benchmark Takeaways
+* **Classical Titleholders Still Lead on Tabular Geometry:** `SVM-RBF` and `MLPdeep` achieve the lowest overall validation errors across tabular datasets because Euclidean kernels and ReLU networks partition tabular feature spaces natively without periodic angle constraints.
+* **Data Re-Uploading (`CCQCmod`) Breaks the Single-Shot Ceiling:** Replacing single-shot encoding (`CCQC`) with bounded superdense affine re-uploading cuts validation error across every dataset—most notably dropping Breast Cancer error from `22.84%` down to `4.22%` (`0.9920` ROC-AUC) using just `121` parameters.
+* **Kernel-Target Alignment & Hybrid QNNs Close the Gap:** Stratified KTA with a `SVC` + `Quantum Centroid` blend (`Adaptive QSVM`) and regularized `Hybrid QNN` models achieve near-classical parity on Breast Cancer (`97.72%` accuracy, `0.9937` ROC-AUC) and surpass classical `SVM-RBF` in probability ranking (`0.8471` ROC-AUC) on Pima Indians Diabetes.
+
 
 
 
