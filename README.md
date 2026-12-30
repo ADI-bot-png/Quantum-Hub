@@ -107,7 +107,7 @@ Rather than testing a single algorithm in isolation, this benchmark pits **class
 ----
 
 
-After getting the whole setup well ready , the test is run , and as discussed earlier , the unbalanced datasets need ROC-AUC score to judge the usability of model along with the very obvious train error / val error , where the validation scores are from the 5-fold Cross validation scores , the comparison is between 8 models across 4 datasets. These models are run across the datasets , these can be reffered by following this link for Machine learning models and this for [Quantum Machine Learning](https://github.com/ADI-bot-png/Quantum-Hubb/tree/main/benchmarkcodes) and the metrics are noted and produced as tables and as result as given below
+After getting the whole setup well ready , the test is run , and as discussed earlier , the unbalanced datasets need ROC-AUC score to judge the usability of model along with the very obvious train error / val error , where the validation scores are from the 5-fold Cross validation scores , the comparison is between 8 models across 4 datasets. These models are run across the datasets , these can be reffered by following this link for [Machine learning models](https://github.com/ADI-bot-png/Classic-ML/tree/main/mybenchmarkcodes) and this for [Quantum Machine Learning](https://github.com/ADI-bot-png/Quantum-Hubb/tree/main/benchmarkcodes) and the metrics are noted and produced as tables and as result as given below
 
 ### 📊 Master Benchmark Results
 
