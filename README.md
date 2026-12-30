@@ -42,7 +42,7 @@ Projectors and expectation values operate as two halves of the same measurement 
 
 $$\langle P_i \rangle = \langle \psi \vert{} P_i \vert{} \psi \rangle = \vert{}\langle e_i \vert{} \psi \rangle\vert{}^2 = p(i)$$
 
-Okay after all of this , the whole of working must be completed as a sequence of operations , where the qubits are represented by wires and the certain transformations are brought by co-ordinated entangling gates , and through different workflows that are brought into light through which speaks about Quantum circuit Architecture(https://github.com/ADI-bot-png/Quantum-Hubb/blob/main/Important%20concept%20documents/Finalnail.md)
+Okay after all of this , the whole of working must be completed as a sequence of operations , where the qubits are represented by wires and the certain transformations are brought by co-ordinated entangling gates , and through different workflows that are brought into light through which speaks about [Quantum circuit Architecture](https://github.com/ADI-bot-png/Quantum-Hubb/blob/main/Important%20concept%20documents/Finalnail.md)
 
 And hence we have covered the Introduction to this field about how circuits are formed and how we can actually manipulate qubits and then measure it to find the value based on matrix manipulations (matrix operations) to bring about the probabilistic approach of presenting any state in a quantum state 
 
